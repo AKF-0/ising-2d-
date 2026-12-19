@@ -1,4 +1,4 @@
-"""Rational enclosures for the dimensionless square-lattice pressure."""
+"""Rational enclosures for the reduced free energy or pressure on the square lattice."""
 import argparse
 from fractions import Fraction as Q
 from functools import lru_cache
@@ -105,15 +105,20 @@ def main():
     cmd.add_argument("--u", type=Q, required=True, help="exp(-4K), e.g. 1/2")
     cmd.add_argument("--z", type=Q, required=True, help="exp(-2H), e.g. 1")
     cmd.add_argument("--order", type=int, default=26)
+    cmd.add_argument("--quantity", choices=("pressure", "beta-f"), default="pressure",
+                     help="pressure p or reduced free energy beta*f = -p")
     opt = cmd.parse_args()
+    label = "beta*f" if opt.quantity == "beta-f" else "p"
     try:
         a, b = bounds(load(), opt.u, opt.z, opt.order)
     except ValueError as error:
         cmd.error(str(error))
     for name, interval in [("Chebyshev", a), ("Moments", b),
                            ("Intersection", (max(a[0], b[0]), min(a[1], b[1])))]:
+        if opt.quantity == "beta-f":
+            interval = (-interval[1], -interval[0])
         lo, hi = endpoints(interval)
-        print(f"{name:12}  {lo} <= p <= {hi}")
+        print(f"{name:12}  {lo} <= {label} <= {hi}")
 
 
 if __name__ == "__main__":
