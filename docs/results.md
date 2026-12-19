@@ -1,4 +1,4 @@
-# An Exact Series for the Free Energy of the Two-Dimensional Ising Model in a Magnetic Field
+# Free Energy and Series Expansions for the Square-Lattice Ising Model in a Magnetic Field
 
 **AKF-0** · [Repository](../README.md) · [Integer coefficients](../data/D.csv) · [Examples](../results/examples.csv)
 
@@ -64,7 +64,7 @@ $$
  \tag{3}
 $$
 
-### 1.2. An exact series including zero field
+### 1.2. Convergence at zero and nonzero field
 
 Put $\eta=w/4$ and $a_n=\int x^n\,d\mu_K$. The identity $|1-ze^{i\theta}|^2=(1+z)^2(1-wx)$ and the cosine expansion of $x^n$ give
 
@@ -240,7 +240,7 @@ $$
 
 ## 4. Comparison with the three-dimensional Ising model
 
-Our calculation concerns the **two-dimensional square lattice**. Jinzheng Li, Yuqi Li, Yidi Qi and Hao-Yu Sun study the **three-dimensional simple cubic lattice** in [*An exact solution to the three-dimensional Ising model: the arithmetic construction*](https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf). Their introduction defines an exact series solution through convergence and a finite local-weight formula for every coefficient. We use that criterion to compare the two constructions.
+Our calculation concerns the **two-dimensional square lattice**. Jinzheng Li, Yuqi Li, Yidi Qi and Hao-Yu Sun study the **three-dimensional simple cubic lattice** in [*An exact solution to the three-dimensional Ising model: the arithmetic construction*](https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf). We compare the convergence domains and the formulas for computing coefficients from local lattice weights.
 
 ### 4.1. The two free energies
 

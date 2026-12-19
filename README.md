@@ -1,8 +1,12 @@
-# An Exact Series for the Free Energy of the Two-Dimensional Ising Model in a Magnetic Field
+# Studies of the Ising Model
+
+This repository collects research notes, numerical checks and code on the Ising model. Current topics include free energy, boundary correlations and the effect of a magnetic field.
 
 **AKF-0** · [Read the manuscript](docs/results.md) · [Compare 2D and 3D](docs/results.md#4-comparison-with-the-three-dimensional-ising-model) · [Coefficients](data/D.csv) · [Examples](results/examples.csv)
 
-We study the thermodynamic free energy per site of the nearest-neighbour ferromagnetic Ising model on the **square lattice** in a uniform magnetic field. For $K=\beta J\ge0$, $H=\beta|h|$ and $u=e^{-4K}$, we obtain
+## Free energy on the square lattice
+
+We study the thermodynamic free energy per site of the nearest-neighbour ferromagnetic Ising model in a uniform magnetic field. For $K=\beta J\ge0$, $H=\beta|h|$ and $u=e^{-4K}$, the expansion reads
 
 $$
 \boxed{
