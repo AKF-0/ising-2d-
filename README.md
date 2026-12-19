@@ -21,6 +21,19 @@ $$
 D_1=1+u,\qquad D_2=3+6u+5u^2,\qquad D_3=10+30u+45u^2+31u^3.
 $$
 
+## Boundary growth in a bulk field
+
+The [companion note](docs/boundary-growth.md) asks how much information about a boundary survives when a new row is added. It gives four results for the square lattice.
+
+| Question | Result |
+|---|---|
+| [How many parity checks are needed?](docs/boundary-growth.md#a-parity-constraints-on-a-rectangular-cut) | Exactly $\lfloor(w-1)/2\rfloor\lfloor h/2\rfloor$ extra bits for one principal Pfaffian per linear sector on a $w\times h$ rectangle with $w\ge4$. |
+| [Can all horizontal distances be summed?](docs/boundary-growth.md#b-a-scalar-equation-for-growth) | At correction order $k$, the first $2k+2$ distance coefficients suffice. A scalar growth equation eliminates the one-site density. |
+| [What happens in a strong field?](docs/boundary-growth.md#c-the-strong-field-spectral-limit) | Part of the projected spectrum converges after rescaling to a semicircle distribution. The leading poles sum to a square root. |
+| [Can a finite linear recurrence reproduce the length sequence?](docs/boundary-growth.md#d-infinite-rank-after-summing-over-sectors) | At fixed positive coupling its Hankel rank is infinite outside an at most countable set of positive field values. |
+
+The full kernel in the growth equation still requires increasing depth with order. See the [comparison with earlier work](docs/boundary-growth.md#related-work-and-scope) for the scope of these claims. Priority has not been established.
+
 ## Comparison with the three-dimensional model
 
 [Li, Li, Qi and Sun](https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf) derive a series for the simple cubic lattice. The two constructions share the variable $\xi$ and the moment representation, but the lattice determines the polynomials. Here $w=\operatorname{sech}^2 H$.
@@ -41,7 +54,7 @@ $$
 
 ## Evaluate the free energy
 
-Python 3.9 or later suffices. The programs use only the standard library. Enter $u=e^{-4\beta J}$ and $z=e^{-2\beta|h|}$ as fractions or finite decimals in $(0,1]$. Set `--z 1` for zero field.
+Python 3.9 or later suffices. The free-energy programs use only the standard library. Enter $u=e^{-4\beta J}$ and $z=e^{-2\beta|h|}$ as fractions or finite decimals in $(0,1]$. Set `--z 1` for zero field.
 
 ```sh
 python -B src/pressure.py --u 1/2 --z 1/2 --order 26 --quantity beta-f
@@ -64,6 +77,8 @@ python -B scripts/generate.py --order 26 --jobs 4
 ```
 
 The first command checks independent small-lattice enumerations, local recursions and inequalities. The second reproduces the example intervals. The third regenerates every coefficient from rectangular spin weights and compares the results with the table. See Section 9 of the manuscript for the scope of each check.
+
+For the [boundary checks](docs/boundary-growth.md#reproduction), run `python -B scripts/check_boundary.py`. Pass `--real` to include 20 additional floating-point strip checks if NumPy is available.
 
 ## Attribution and licensing
 

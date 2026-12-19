@@ -1,1 +1,2 @@
-# Python 3.9 or newer. Standard library only. No packages to install.
+# Python 3.9 or newer. The default checks use the standard library.
+# Optional for scripts/check_boundary.py --real only: NumPy.
