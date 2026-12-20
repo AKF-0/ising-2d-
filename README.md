@@ -1,8 +1,33 @@
 # Studies of the Ising Model
 
-This repository collects research notes, numerical checks and code on the Ising model. Current topics include free energy, boundary correlations and the effect of a magnetic field.
+How does a magnetic field change energy fluctuations? How much information survives at a boundary? These notes study the nearest-neighbour ferromagnetic Ising model on the square lattice. One comparison uses planar carpets to isolate the effect of geometry.
 
-**AKF-0** · [Read the manuscript](docs/results.md) · [Compare 2D and 3D](docs/results.md#4-comparison-with-the-three-dimensional-ising-model) · [Coefficients](data/D.csv) · [Examples](results/examples.csv)
+**AKF-0** · [Topics](#research-topics) · [Free energy](docs/results.md) · [Boundary growth](docs/boundary-growth.md) · [Compare 2D and 3D](docs/results.md#4-comparison-with-the-three-dimensional-ising-model) · [Coefficients](data/D.csv) · [Examples](results/examples.csv)
+
+## Research topics
+
+Topics 01–10 summarize work in progress. Each note identifies the assumptions behind its estimates and the scope of the calculations. Topics 11–14 link to longer arguments in the two manuscripts.
+
+| No. | Topic | Research question |
+|---|---|---|
+| 01 | [Energy and magnetization](docs/critical-fluctuations.md#01-energy-fluctuations) | How does weighting large magnetizations change the critical energy variance? |
+| 02 | [Fermionic Gaussian rank](docs/transfer-matrices.md#02-gaussian-rank) | How many Gaussian states does the dominant strip eigenvector require? |
+| 03 | [Layer order on carpets](docs/lattice-geometry.md#03-layer-order) | Can a change in layer order put two graphs of equal volume in different phases? |
+| 04 | [Critical magnetization distribution](docs/critical-fluctuations.md#04-high-moments) | Can one special function describe the tail of the moment sequence? |
+| 05 | [Specific heat from individual coefficients](docs/critical-fluctuations.md#05-thermal-derivatives) | Can a single high-field coefficient reveal the logarithmic singularity? |
+| 06 | [Partition function per site](docs/partition-function.md#06-field-interpolation) | How accurately can two strong-field coefficients and zero-field data predict the field dependence? |
+| 07 | [Variational bounds](docs/transfer-matrices.md#07-matrix-bounds) | Can a pair of small matrices bracket the free energy? |
+| 08 | [Disagreement clusters](docs/partition-function.md#08-disagreement-clusters) | What does it cost to exclude clusters above a given area? |
+| 09 | [Winding on tilted cylinders](docs/lattice-geometry.md#09-winding-on-cylinders) | Which terms first distinguish a cylinder from the plane? |
+| 10 | [Local conservation laws](docs/transfer-matrices.md#10-local-conservation-laws) | Which finite-range operators commute with an auxiliary transfer matrix? |
+| 11 | [Lee–Yang zeros below the critical temperature](docs/results.md#5-spontaneous-magnetization-and-the-residual-measure) | What remains after removing the uniform contribution of spontaneous magnetization? |
+| 12 | [Boundary Pfaffians](docs/boundary-growth.md#a-parity-constraints-on-a-rectangular-cut) | How many linear parity checks suffice for one Pfaffian per sector? |
+| 13 | [Boundary spectrum and Hankel rank](docs/boundary-growth.md#c-the-strong-field-spectral-limit) | What does the strong-field spectral limit imply for finite recurrences? |
+| 14 | [Mixed derivatives](docs/results.md#71-a-restriction-on-mixed-differential-relations) | Can the formal pressure and its mixed derivatives satisfy a polynomial relation? |
+
+For examples from Topics 03, 05 and 06, run [the script](scripts/topic_examples.py) with `python -B scripts/topic_examples.py`. It uses the standard library and the existing coefficient table.
+
+For related work on Topic 14, see the [fixed-field result of Luo and Tian](https://arxiv.org/abs/2611.08033) and the [mixed-derivative argument in the Ising in a field collection](https://github.com/certainpineapple/Ising-in-a-field/blob/main/papers/algebra/main.tex).
 
 ## Free energy on the square lattice
 
@@ -86,8 +111,8 @@ For the [boundary checks](docs/boundary-growth.md#reproduction), run `python -B 
 
 ## Attribution and licensing
 
-This is a research manuscript by **AKF-0**. It has not undergone peer review.
+These research notes by **AKF-0** have not undergone peer review.
 
 - Code and scripts are licensed under [MIT](LICENSE).
-- The manuscript, README and accompanying data, where copyright applies, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([legal code](https://creativecommons.org/licenses/by/4.0/legalcode)).
+- The notes, manuscripts, README and accompanying data, where copyright applies, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([legal code](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - For attribution, credit AKF-0, cite the title above, link to the [repository](https://github.com/AKF-0/ising-2d-) and license, and indicate any changes. External works retain their respective licenses.
