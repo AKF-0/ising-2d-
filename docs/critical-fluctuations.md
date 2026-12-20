@@ -1,6 +1,6 @@
 # Critical fluctuations on a square torus
 
-**AKF-0** · [All topics](../README.md#research-topics) · [Series and notation](results.md) · [Worked examples](../scripts/topic_examples.py)
+**AKF-0** · [All topics](project-overview.md#research-topics) · [Series and notation](results.md) · [Worked examples](../scripts/topic_examples.py)
 
 Take a periodic square of side $L$ at $K_c=\frac12\log(1+\sqrt2)$, with $K=\beta J$ and $H=\beta h$. Write $S=\sum_x\sigma_x$ and $E=\sum_{\langle xy\rangle}\sigma_x\sigma_y$, counting each bond once. The energy in zero field is $-JE$. The three questions below use different sequences of coefficients.
 

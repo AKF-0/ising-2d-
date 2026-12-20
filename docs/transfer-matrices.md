@@ -1,6 +1,6 @@
 # Transfer matrices in a magnetic field
 
-**AKF-0** · [All topics](../README.md#research-topics) · [Boundary growth](boundary-growth.md)
+**AKF-0** · [All topics](project-overview.md#research-topics) · [Boundary growth](boundary-growth.md)
 
 Three related questions concern different objects. Topic 02 asks about the full dominant eigenvector, Topic 07 about one scalar thermodynamic quantity, and Topic 10 about operators commuting with an auxiliary transfer matrix. Write $K=\beta J>0$ and $H=\beta|h|$.
 

@@ -1,6 +1,6 @@
 # The partition function per site
 
-**AKF-0** · [All topics](../README.md#research-topics) · [Series](results.md) · [Worked examples](../scripts/topic_examples.py)
+**AKF-0** · [All topics](project-overview.md#research-topics) · [Series](results.md) · [Worked examples](../scripts/topic_examples.py)
 
 For the square-lattice ferromagnet take $K=\beta J\ge0$, $H=\beta|h|$ and $p=\lim_{V\to\infty}V^{-1}\log Z_V$. The quantity approximated here is $\mathcal Z=e^p=\lim_{V\to\infty} Z_V^{1/V}$. Topic 06 interpolates in the field. Topic 08 cuts off the area of certain clusters in a two-copy system.
 

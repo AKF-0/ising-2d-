@@ -1,6 +1,6 @@
 # Layer order and winding paths
 
-**AKF-0** · [All topics](../README.md#research-topics) · [Worked examples](../scripts/topic_examples.py)
+**AKF-0** · [All topics](project-overview.md#research-topics) · [Worked examples](../scripts/topic_examples.py)
 
 The first study changes the graph at several scales. The second keeps the square lattice locally intact and identifies sites along one period. Throughout, $K=J/(k_BT)$ and $p$ is the logarithm of the partition function per spin in the thermodynamic limit.
 
