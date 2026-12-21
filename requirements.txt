@@ -1,2 +1,3 @@
 # Python 3.9 or newer. The default checks use the standard library.
-# Optional for scripts/check_boundary.py --real only: NumPy.
+# Two optional checks require NumPy: scripts/check_boundary.py --real
+# and scripts/check_crossover_transfer.py.

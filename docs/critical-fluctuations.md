@@ -6,6 +6,8 @@ Take a periodic square of side $L$ at $K_c=\frac12\log(1+\sqrt2)$, with $K=\beta
 
 ## 01 Energy fluctuations
 
+The [conditional variance note](conditional-variance.md) compares fixing the total spin with fixing the order of the field expansion. The [finite-size crossover](crossover.md) explains how the choice of even order affects measurements and gives an explicit Curie–Weiss example.
+
 How do energy fluctuations change if we give more weight to configurations with large magnetization? At zero field, set
 
 $$

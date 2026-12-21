@@ -25,6 +25,8 @@ Topics 01–10 summarize work in progress. Each note identifies the assumptions 
 | 13 | [Boundary spectrum and Hankel rank](boundary-growth.md#c-the-strong-field-spectral-limit) | What does the strong-field spectral limit imply for finite recurrences? |
 | 14 | [Mixed derivatives](results.md#71-a-restriction-on-mixed-differential-relations) | Can the formal pressure and its mixed derivatives satisfy a polynomial relation? |
 
+Topic 01 includes a [comparison of two constraints](conditional-variance.md) and a [finite-size crossover](crossover.md) for the square lattice and the Curie–Weiss model. Run `python -B scripts/check_crossover.py --jobs 4` to reproduce the tables.
+
 For examples from Topics 03, 05 and 06, run [the script](../scripts/topic_examples.py) with `python -B scripts/topic_examples.py`. It uses the standard library and the existing coefficient table.
 
 For related work on Topic 14, see the [fixed-field result of Luo and Tian](https://arxiv.org/abs/2611.08033) and the [mixed-derivative argument in the Ising in a field collection](https://github.com/certainpineapple/Ising-in-a-field/blob/main/papers/algebra/main.tex).
