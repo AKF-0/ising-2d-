@@ -4,9 +4,15 @@ How does a magnetic field change energy fluctuations? How much information survi
 
 **AKF-0** · [Topics](#research-topics) · [Free energy](results.md) · [Boundary growth](boundary-growth.md) · [Compare 2D and 3D](results.md#4-comparison-with-the-three-dimensional-ising-model) · [Coefficients](../data/D.csv) · [Examples](../results/examples.csv)
 
+## Manuscripts
+
+The [uniform-field paper](../paper/field-series.pdf) develops the series and its critical behavior. The [layered-disorder paper](../paper/layered-disorder.pdf) studies which bond statistics determine the response to a weak field.
+
+To rebuild the drafts, run `latexmk -pdf field-series.tex layered-disorder.tex` in `paper/`. Both sources include their bibliographies.
+
 ## Research topics
 
-Topics 01–10 and 15–16 summarize work in progress. Each note identifies the assumptions behind its estimates and the scope of the calculations. Topics 11–14 link to longer arguments in the two manuscripts.
+Topics 01–10 and 15–16 summarize work in progress. Each note identifies the assumptions behind its estimates and the scope of the calculations. Topics 11–14 link to longer arguments in the research notes.
 
 | No. | Topic | Research question |
 |---|---|---|

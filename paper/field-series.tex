@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}{Conjecture}
+\DeclareMathOperator{\sech}{sech}
+\title{Field series and critical truncation errors\\for the square-lattice Ising model}
+\author{AKF-0}
+\hypersetup{pdfauthor={AKF-0},pdftitle={Field series and critical truncation errors for the square-lattice Ising model},pdfsubject={Research manuscript, CC BY 4.0}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single list of finite-rectangle coefficients gives two ways to approximate the
+pressure of the square-lattice ferromagnet. A direct positive-moment expansion
+has a zero-field tail of order $N^{-8/15}$ at the critical temperature.
+A Chebyshev polynomial applied to the magnetization kernel gives a pressure
+error at most $1/(N+1)$ at all temperatures and fields, and
+a worst-case error of order $N^{-16/15}$ at critical temperature.
+Both critical estimates use the
+established magnetic exponent $1/15$. We give the finite coefficient
+formula, prove the bounds and illustrate the reconstruction with data
+through order 26. We also state a separate conjecture about energy fluctuations.
+\end{abstract}
+
+\section{Field and temperature variables}
+Let $K=\beta J\ge0$ and $H=\beta|h|$, using spin reversal for negative
+fields. For spins $\sigma_i=\pm1$ on square tori of volume $V$, set
+\[
+ p=\lim_{V\to\infty}V^{-1}\log
+ \sum_\sigma\exp\left(K\sum_{\langle i,j\rangle}\sigma_i\sigma_j+
+ H\sum_i\sigma_i\right),\qquad u=e^{-4K},\quad z=e^{-2H}.
+\]
+Each nearest-neighbour bond occurs once. The free energy per site is
+$-p/\beta$. Removing a bond changes the log partition function by at most
+$K$. Tiling with boxes of side $b$ therefore changes the pressure by
+$O(K/b)$ in the large-volume limit, which gives existence and boundary
+independence. The pressure is 1-Lipschitz in $H$.
+
+The zero-field solution \cite{onsager} fixes
+$K_c=\frac12\log(1+\sqrt{2})$. Near this point the field derivative of
+$p$ varies rapidly. Our question is how accurately a finite number of
+strong-field coefficients determines $p$ all the way to $H=0$.
+We use the Lee--Yang circle theorem \cite{lee} and the positive moments
+also used in the cubic-lattice construction of Li et al.\ \cite{li}.
+
+\section{Finite rectangles and the moment series}
+Relative to the all-plus configuration, a set $S$ of minus spins breaks
+$4|S|-2e(S)$ bonds, where $e(S)$ counts internal edges. On a torus or a
+rectangle with fixed plus exterior the relative partition function is
+\[
+ \Xi=\sum_S u^{2|S|-e(S)}z^{|S|}.
+\]
+Write $F_{a,b}=\log\Xi$ for such a rectangle, zero for nonpositive side
+lengths. Let $\nabla_a$ and $\nabla_b$ be backward differences.
+For $k\ge1$ define
+\begin{equation}\label{rect}
+ c_k=[z^k]\sum_{a=1}^{k}
+ \left.\nabla_a^2\nabla_b F_{a,b}\right|_{b=k+1-a}.
+\end{equation}
+To verify this rule, give each site its own activity. Setting all activities
+outside a monomial's support to zero factors $\Xi$ over the connected
+components. The logarithm retains only connected supports. A spanning tree
+of a support of total degree $k$ grows its bounding rectangle by at most
+one unit per edge, so the sides satisfy $r+s\le k+1$. A translation class
+occurs $(a-r+1)_+(b-s+1)_+$ times in an $a$ by $b$ rectangle, where
+$t_+=\max(t,0)$. Two differences in each side select exactly $r=a,s=b$.
+Summing over $a+b\le k+1$ telescopes to \eqref{rect}. On tori with both
+sides greater than $2k$ every such support lifts to the plane, giving
+$c_k$ as the coefficient per site of $\log\Xi$.
+
+The zeros on a torus are $e^{i\theta_j}$ by \cite{lee}. Their empirical
+probability measures converge weakly to a measure $\mu$ since each cosine
+moment stabilizes by \eqref{rect}, sine moments vanish by conjugation,
+and trigonometric polynomials are dense. Expanding the logarithm for
+$z<1$ gives
+\[
+ M_k=\int\cos(k\theta)\,d\mu=-kc_k,\qquad
+ p=2K+H+\sum_{k\ge1}c_k z^k .
+\]
+The bound $|M_k|\le1$ justifies the limit and differentiation on compact
+subdisks. Set $x=\cos^2(\theta/2)$, $a_n=\int x^n d\mu$ and
+$w=\sech^2 H$. Factoring $|1-ze^{i\theta}|^2=(1+z)^2(1-wx)$ gives
+\begin{align}
+ p&=2K+\log(2\cosh H)-\tfrac12\sum_{n\ge1}a_n w^n/n,\label{mom}\\
+ m=\partial_Hp&=\tanh H\int\frac{d\mu}{1-wx}
+ =\int\frac{\sinh(2H)}{\cosh(2H)-\cos\theta}\,d\mu .\label{mag}
+\end{align}
+For $w=n/(n+1)$ the maximum of $x^n(1-wx)$ is $1/(n+1)$.
+Using $m\le1$ in \eqref{mag} yields $a_n\le(n+1)^{-1/2}$
+\cite{li}. Thus \eqref{mom} extends continuously to zero field. Its
+partial sum $P_N$ satisfies $0\le P_N-p\le w^{N+1}/\sqrt N$.
+
+\subsection{Integer polynomials}
+The cosine expansion of $x^n$ gives
+\[
+ C_n=\tfrac12 4^n a_n=\tfrac12\binom{2n}{n}
+ +\sum_{k=1}^n\binom{2n}{n+k}M_k,\qquad
+ D_n=C_n/(1-u)^n .
+\]
+The last moment has multiplier one, so the first $N$ rows determine all
+$c_k$ through $N$. The logarithmic derivative $z\Xi'/\Xi$ and
+\eqref{rect} show that $C_n\in\mathbb Z[u]$ has degree at most $2n$.
+To see why $D_n$ is integral, fix a torus larger than $2n$ in each
+direction. Factor the independent-spin partition function and the
+$\cosh K$ factors from every edge. The remaining logarithm is
+\[
+ \log\mathbb E_{0,H}\prod_{\langle i,j\rangle}(1+q\sigma_i\sigma_j),
+ \qquad q=\tanh K .
+\]
+At order $q^r$ each product of expectations uses $r$ edges in total.
+Each expectation contributes a power of $\tanh H$ equal to its number
+of odd-degree vertices. This power is even and the total is at most $2r$.
+The resulting degree in $w=1-\tanh^2H$ is at most $r$. Hence $C_n$
+vanishes to order at least $n$ at $q=0$, where $1-u$ has a simple zero.
+Polynomial division gives $D_n\in\mathbb Z[u]$ of degree at most $n$.
+For example $D_1=1+u$ and $D_2=3+6u+5u^2$.
+The correction in \eqref{mom} is $-\sum_{n\ge1} D_n[(1-u)w/4]^n/n$.
+
+\section{A polynomial reconstruction}
+\begin{theorem}
+For $L=N+1$ define
+\[
+ U_L=2K+H+\frac{\log(1+z^L)}L+
+ \sum_{k=1}^{L-1} k c_k\int_0^z
+ \frac{t^{k-1}-t^{2L-k-1}}{(1+t^L)^2}\,dt .
+\]
+Then $0\le U_L-p\le[1-\tanh(LH)]/L$ for every $K,H\ge0$.
+\end{theorem}
+\begin{proof}
+Put $a=2H>0$, $y=\cos\theta$ and $T_L(\cos\theta)=\cos(L\theta)$.
+Multiply the last kernel in \eqref{mag} by
+$(\cosh(La)-T_L(y))/(1+\cosh(La))$. Since $T_L(\cosh a)=\cosh(La)$,
+the denominator $\cosh a-y$ cancels, leaving a polynomial of degree
+$L-1$. Its integral $m_L$ satisfies
+\[
+ 0\le m-m_L\le m\sech^2(LH),
+\]
+because the discarded fraction is $(1+T_L(y))/(1+\cosh(La))$.
+The cosine recurrence gives
+\[
+ \sinh a\,\frac{\cosh(La)-\cos(L\theta)}{\cosh a-\cos\theta}
+ =\sinh(La)+2\sum_{k=1}^{L-1}\sinh((L-k)a)\cos(k\theta).
+\]
+Integrating and substituting $M_k=-kc_k$ gives
+\[
+ m_L=\frac{1-z^{2L}-2\sum_{k=1}^{L-1}kc_k(z^k-z^{2L-k})}
+ {(1+z^L)^2}.
+\]
+In $p=2K+H+\int_H^\infty(1-m(K,s))\,ds$, replacing $m$ by $m_L$
+and setting $t=e^{-2s}$ gives $U_L$. Integration of the discarded bound
+with $m\le1$ proves the claim, including $H=0$ by continuity.
+\end{proof}
+
+\section{What the critical magnetic exponent implies}
+\begin{theorem}
+At $K=K_c$, $P_N(0)-p(0)\asymp N^{-8/15}$, whereas
+$\sup_{H\ge0}(U_L-p)=U_L(0)-p(0)\asymp L^{-16/15}$.
+Here $\asymp$ means two-sided bounds by positive constant multiples.
+\end{theorem}
+\begin{proof}
+Camia, Garban and Newman \cite{cgn} proved $m(K_c,H)\asymp H^{1/15}$
+as $H\downarrow0$. The upper bound extends to all $H>0$ by increasing
+the constant. Since $m-m_L$ is nonnegative, the maximum occurs at zero:
+\[
+ 0\le U_L(H)-p(H)\le U_L(0)-p(0)
+ \le C L^{-16/15}\int_0^\infty t^{1/15}\sech^2 t\,dt .
+\]
+
+For the direct series let $\nu$ be the law of $s=\sqrt{1-x}$ under $\mu$.
+Writing $r=\tanh H$, the kernel in \eqref{mag} is
+$r/(r^2+(1-r^2)s^2)$. On $s\le r$ it is at least $1/(2r)$, so
+$\nu([0,r])\le C r^{16/15}$, extending the bound to $r\ge1$ if needed.
+For small $r$ and fixed $A>1$, the integral over $s>Ar$ is bounded by
+\[
+ \sum_{j\ge0}\frac{2r}{(2^jAr)^2}\,C(2^{j+1}Ar)^{16/15}
+ \le C' r^{1/15} A^{-14/15}.
+\]
+Choose $A$ so this contributes at most half the magnetization.
+The kernel is bounded by $1/r$, hence $\nu([0,Ar])\ge c r^{16/15}$.
+Together these estimates give $\nu([0,t])\asymp t^{16/15}$ near zero.
+In $a_n=\int(1-s^2)^n\,d\nu$, restriction to $s\le n^{-1/2}$
+gives the lower bound for $n\ge2$. For the upper bound, the same
+interval contributes $O(n^{-8/15})$ and the successive doubled intervals
+contribute at most $C n^{-8/15}2^{16(j+1)/15}e^{-4^j}$ each.
+Thus $a_n\asymp n^{-8/15}$. Summing $a_n/(2n)$ for $n>N$ gives the direct tail.
+
+For the matching lower bound on $U_L(0)-p(0)$, restrict the field
+integral to $1/(2L)\le H\le 1/L$ and the zero measure to
+$s\le1/(4L)$. With $|\theta|\le\pi$ we have
+$L|\theta|=2L\arcsin s\le\pi/4$. Hence the discarded fraction
+$(1+\cos(L\theta))/(1+\cosh(2LH))$ is bounded below by a positive
+constant. On this region $r\asymp L^{-1}$ and the kernel is at least
+$cL$. The field interval has length $1/(2L)$ and the restricted
+measure has mass comparable to $L^{-16/15}$. Their product with the
+kernel gives the required lower bound for this reconstruction.
+\end{proof}
+
+\subsection{A separate question about energy fluctuations}
+\begin{conjecture}
+Along paths approaching $(K_c,0)$, put
+$\ell=(|K-K_c|+H^{8/15})^{-1}$. The thermal variance per site at
+fixed dimensionless field obeys $p_{KK}/\log\ell\to 8/\pi$.
+\end{conjecture}
+The zero-field coefficient comes from \cite{onsager}. On the critical
+isotherm the conjecture predicts $\frac{64}{15\pi}\log(1/H)$ to leading order.
+Along $H=c|K-K_c|^a$ with $a,c>0$ the proposed coefficient of
+$\log(1/|K-K_c|)$ is $(8/\pi)\min(1,8a/15)$.
+The preceding bounds control pressure values. Differentiating the error
+twice in $K$ requires additional estimates. The block argument in
+\href{https://github.com/AKF-0/ising-2d-/blob/main/docs/critical-paths.md}{the accompanying note}
+identifies two requirements, local variance asymptotics and uniform
+control of the sum of distant energy covariances.
+
+\section{Reproducibility}
+Run from the root of \url{https://github.com/AKF-0/ising-2d-} with
+Python 3.9 or later and the standard library.
+\begin{verbatim}
+python -B scripts/verify.py
+python -B scripts/generate.py --order 26 --jobs 4
+python -B scripts/examples.py
+\end{verbatim}
+The first command includes independent enumeration through order four.
+The second checks 377 integer entries in \texttt{data/D.csv}. At order
+26 the largest required short side is 13 by \eqref{rect}.
+The third checks the pressure intervals in \texttt{results/examples.csv}.
+For $u=z=1/2$ the outward-rounded Chebyshev enclosures are
+\[
+\begin{array}{c|cc}
+ N & \text{lower endpoint} & \text{upper endpoint}\\ \hline
+ 10 &0.84679160246125&0.84688033754268\\
+ 26 &0.84685228495464&0.84685228550655
+\end{array}
+\]
+These calculations test finite formulas. The critical powers follow from
+the infinite-volume magnetic estimate in \cite{cgn}.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{onsager} L. Onsager, Crystal statistics. I. A two-dimensional model
+with an order-disorder transition,
+\href{https://doi.org/10.1103/PhysRev.65.117}{Phys. Rev. \textbf{65}, 117 (1944)}.
+\bibitem{lee} T. D. Lee and C. N. Yang, Statistical theory of equations of
+state and phase transitions. II. Lattice gas and Ising model,
+\href{https://doi.org/10.1103/PhysRev.87.410}{Phys. Rev. \textbf{87}, 410 (1952)}.
+\bibitem{li} J. Li, Y. Li, Y. Qi and H.-Y. Sun,
+\href{https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/7684b6cec54a9375f7e52d24d1ed847e0a1ce588/Ising-Galois.pdf}{An exact solution to the three-dimensional Ising model: the arithmetic construction},
+manuscript, Lemma 5.2 and Appendix E.
+\bibitem{cgn} F. Camia, C. Garban and C. M. Newman,
+The Ising magnetization exponent on $\mathbb Z^2$ is $1/15$,
+\href{https://arxiv.org/abs/1205.6612}{arXiv:1205.6612}.
+\end{thebibliography}
+\end{document}

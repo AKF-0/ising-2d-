@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{Matching finite bond statistics in layered Ising ferromagnets}
+\author{AKF-0}
+\hypersetup{pdfauthor={AKF-0},pdftitle={Matching finite bond statistics in layered Ising ferromagnets},pdfsubject={Research manuscript, CC BY 4.0}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed $k\ge2$ we construct two stationary column disorders on
+the square lattice that agree on every set of at most $k$ columns.
+One has a deterministic bound on the width of a strong strip.
+In the other, the probability that $n$ consecutive columns are strong
+decays exponentially at a tunable rate. We prove that their averaged
+strong-field pressure coefficients and Lee--Yang moments agree through
+order $k$. We then evaluate a rare-strip sum and identify the additional
+estimates needed to turn it into a prediction for the magnetic response.
+\end{abstract}
+
+\section{Which properties of a layered sample do pair measurements fix?}
+
+Random bonds in the two-dimensional Ising model provide a setting for
+studying the thermal effects of disorder \cite{mw}. We ask whether a
+measurement of the complete bond covariance, even supplemented by
+higher joint statistics up to a prescribed order, determines the
+frequency of wide strongly coupled regions.
+
+Let $\sigma_{i,j}\in\{-1,1\}$. In a finite rectangular box with free
+boundaries, the Boltzmann weight is
+\[
+ \exp\left\{ K_x\!\sum_{\rm horizontal}\sigma_{i,j}\sigma_{i+1,j}
+ +\sum_{\rm vertical}K_i\sigma_{i,j}\sigma_{i,j+1}
+ +H\sum_{i,j}\sigma_{i,j}\right\},
+ \qquad K_i=K_0+\tfrac a2 X_i .
+\]
+Here $K_x>0$, $K_0>a/2>0$, $H=\beta h$, and $X_i\in\{-1,0,1\}$.
+We call a column strong if $X_i=1$. All couplings are dimensionless.
+An overbar denotes expectation over the column process after taking
+the thermal observable at fixed disorder.
+
+\begin{theorem}\label{thm:match}
+Fix $k\ge2$, $\lambda_0>0$ and $\eta\ge0$. There are two stationary
+processes A and B with identical joint laws on every set of at most
+$k$ columns. Put $b=4\lceil k/2\rceil$ and $\lambda=\lambda_0+\eta$.
+For the event $E_n=\{X_1=\cdots=X_n=1\}$,
+\[
+ \Pp_{\rm A}(E_n)=0\quad(n>2b-2),\qquad
+ \Pp_{\rm B}(E_n)\asymp e^{-\lambda n}\quad(n\to\infty).
+\]
+Here and below $\asymp$ means two positive constant bounds on the ratio
+at fixed model parameters.
+\end{theorem}
+
+In particular, the two processes have the same covariance at every
+separation and the same spectral measure. The construction depends
+on $k$. Equality at all finite orders for a single pair would imply
+equality of the processes in law.
+
+\section{From a finite word to a stationary lattice}
+
+\subsection{Matching word probabilities}
+Choose the number $w$ of plus signs in a word $W$ of length $b$, then
+choose the word uniformly conditional on $w$. For $k=2$, the two
+distributions of $w$ are
+\[
+\begin{array}{c|cccc}
+ w&1&2&3&4\\ \hline
+ P_{\rm A}&1/4&0&3/4&0\\
+ P_{\rm B}&0&3/4&0&1/4
+\end{array}
+\]
+Both give $\E w=5/2$ and $\E[w(w-1)]=9/2$. Thus they agree at one
+and two positions, although only the second can give a fully strong
+word. Related extremal questions for $k$-wise independent bits appear
+in \cite{pyy}. Here dependence within each law is allowed.
+
+For general $k$ use the $k+2$ distinct integers
+\[
+ D=\{b/4,b/4+1,\ldots,b/4+k\}\cup\{b\},
+ \qquad d_w=\left(\prod_{v\in D\setminus\{w\}}(w-v)\right)^{-1}.
+\]
+Comparing coefficients of degree $k+1$ in the Lagrange interpolation
+formula gives $\sum_{w\in D}d_w Q(w)=[x^{k+1}]Q(x)$ for every
+polynomial of degree at most $k+1$. In particular the positive and
+negative parts have equal mass $T=\sum_{d_w>0}d_w$. Set
+$P_{\rm A}(w)=(-d_w)_+/T$ and $P_{\rm B}(w)=(d_w)_+/T$.
+The weight at $b$ belongs to B, and neither law allows $w=0$.
+
+Write $(x)_j=x(x-1)\cdots(x-j+1)$, with $(x)_0=1$.
+A specified pattern on $j$ distinct positions with $r$ plus signs
+has conditional probability
+\[
+ Q_{j,r}(w)=\frac{(w)_r(b-w)_{j-r}}{(b)_j}.
+\]
+Its degree is $j$, proving equality through $j=k$. For the all-plus
+pattern on $k+1$ word positions, the probability under $P_{\rm B}$
+exceeds that under $P_{\rm A}$ by exactly $1/[T(b)_{k+1}]$.
+This last comparison concerns the word before translation averaging.
+
+\subsection{Block geometry and translation averaging}
+
+Draw an integer $m\ge1$ with probability
+$(1-e^{-\lambda_0 b})e^{-\lambda_0 b(m-1)}$ and put $L=bm$.
+In sample A draw $W$ from $P_{\rm A}$. In sample B use $P_{\rm B}$
+with probability $e^{-\eta L}$ and $P_{\rm A}$ otherwise. The block is
+\[
+ \underbrace{W\cdots W}_{m\ {\rm copies}}\;
+ \underbrace{(-W)\cdots(-W)}_{m\ {\rm copies}}\;
+ \underbrace{0\ \text{(optional)}}_{\text{probability }1/2}.
+\]
+The sign change preserves the order of the letters. The optional
+column is independent. Every block has signed sum zero and length
+$D_0=2L+\varepsilon$ with $\varepsilon\in\{0,1\}$.
+
+Concatenate independent blocks in both directions. If $X$ starts
+with a block boundary at the origin and $\theta$ shifts left by one,
+define stationary expectation for a bounded local function $F$ by
+\[
+ \E_{\rm stat} F=\frac{1}{\E D_0}
+ \E\!\left[\sum_{t=0}^{D_0-1}F(\theta^t X)\right].
+\]
+Replacing $F$ by $F\circ\theta$ cancels all but the two endpoint
+terms, whose expectations agree by the independent block construction.
+The formula weights the block at the origin by its length.
+
+\begin{proof}[Proof of Theorem~\ref{thm:match}]
+Condition on the geometry, including the position of the origin.
+Every selected column is neutral or is a fixed signed copy of one
+word position. At most $k$ selected columns involve at most $k$ distinct
+positions in each block. The matched laws remain equal after the
+length-dependent mixing, and independence across blocks completes
+the marginal comparison.
+
+A mixed word contains both signs. Within a half made of copies of a
+mixed word, every interval of length $b$ contains a minus sign.
+A run crossing a boundary between two mixed halves can therefore
+have length at most $2b-2$, since it cannot span a complete half.
+This proves the bound for A.
+
+For B, a run longer than $2b-2$ must meet a fully strong half.
+Such a half is always the first half of its block and is followed by
+an entirely weak half. To its left the run can extend by at most
+$b-1$ columns. Under ordinary block sampling, a fully strong first
+half of length $L$ occurs with probability
+\[
+ c e^{-\lambda L},\qquad
+ c=(e^{\lambda_0 b}-1)P_{\rm B}(b).
+\]
+Count length-$n$ windows by their ending column in that half.
+For $n>2b-2$ the stationary formula gives
+\[
+ \frac{c}{\E D_0}\sum_{L\in b\mathbb N}(L-n+1)_+ e^{-\lambda L}
+ \le \Pp_{\rm B}(E_n)\le
+ \frac{c}{\E D_0}\sum_{L\in b\mathbb N}(L-n+b)_+ e^{-\lambda L},
+\]
+where $\mathbb N=\{1,2,\ldots\}$. The first multiple of $b$ at least
+$n$ supplies the lower bound. Summing the arithmetic factor against
+a geometric tail gives the upper bound.
+\end{proof}
+
+\section{Strong fields and zeros}
+
+Let $V$ be the box and $z=e^{-2H}$. Divide the partition function by
+the all-plus weight to obtain
+\[
+ P_V(z)=\sum_{S\subseteq V}z^{|S|}
+ \exp\left(-2\sum_{e\in\partial S}K_e\right),
+\]
+where $\partial S$ contains the bonds of the box with exactly one end
+in $S$. Define $c_{j,V}=|V|^{-1}[z^j]\log P_V(z)$.
+
+\begin{proposition}
+For $1\le j\le k$, the two samples have equal $\overline{c_{j,V}}$
+and equal averaged $j$th cosine moments of the normalized zero
+counting measure. These equalities persist along growing square boxes.
+\end{proposition}
+\begin{proof}
+In the formal series for $\log(1+(P_V-1))$, each term of order $j$
+is a product of weights of sets $S_1,\ldots,S_q$ with
+$\sum_i |S_i|=j$. Its random vertical bonds lie in at most $j$
+columns. Theorem~\ref{thm:match} therefore gives equality term by term.
+The Lee--Yang circle theorem \cite{ly} places the zeros at
+$e^{i\theta_\ell}$. Factoring $P_V$ with constant term one gives
+\[
+ c_{j,V}=-\frac{1}{j|V|}\sum_{\ell=1}^{|V|}\cos(j\theta_\ell).
+\]
+For the limit, first assign a separate fugacity to each site.
+A monomial of the logarithm with disconnected support vanishes,
+since setting all other fugacities to zero factors the polynomial
+over the components. At fixed degree only finitely many connected
+shapes up to translation remain. Their mean weights are translation
+invariant in the interior, and the boundary fraction tends to zero.
+\end{proof}
+
+\section{What the strip estimate would imply}
+
+Put $\delta=-\log\tanh K_x-2K_0$, assume $a/2<\delta<a$ and set
+$g=a-\delta>0$. A strong column has $\tanh K_x\,e^{2K_i}=e^g$.
+The proposed longitudinal correlation length for a strong strip of
+width $L$ is of order $e^{gL}$. If the strip responds on the scale
+of its correlated area, its magnetization per site should be comparable
+to $\min(1,HL e^{gL})$. Counting the $L$ possible positions of the
+origin in a fully strong half leads to the sum
+\[
+ S(H)=\sum_{L\in b\mathbb N} L e^{-\lambda L}
+                    \min(1,HL e^{gL}).
+\]
+The following calculation evaluates this sum independently of the
+strip approximation.
+
+\begin{proposition}
+With $s=\lambda/g$ and $u=\log(1/H)$, as $H\downarrow0$,
+\[
+ S(H)\asymp
+ \begin{cases}
+ H^s u^{1+s} & 0<s<1,\\
+ H u^3 & s=1,\\
+ H & s>1 .
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+Let $x>0$ solve $Hx e^{gx}=1$, so $x\sim u/g$. Split at $x$.
+The upper tail is comparable to $x e^{-\lambda x}=H^s x^{1+s}$
+since rounding to a multiple of $b$ costs a bounded factor.
+The lower sum is $H\sum_{L\le x}L^2e^{(g-\lambda)L}$ over multiples
+of $b$. For $s<1$ it is comparable to its last term, of order
+$H^s x^{1+s}$. At $s=1$ it is of order $Hx^3$ and for $s>1$ it is
+of order $H$. Combining the two estimates gives the claim.
+\end{proof}
+
+\paragraph{Conditional magnetic prediction.}
+Write $M_{\rm A}$ and $M_{\rm B}$ for disorder-averaged magnetizations
+at the origin in the thermodynamic limit. The outstanding estimates
+are a linear background bound for A and a uniform two-sided comparison
+$M_{\rm B}(H)\asymp H+S(H)$ for B. The latter requires control of the
+response in the actual random surroundings and of contributions from
+strips far from the observation site. The run probability alone does
+not establish either estimate.
+
+For example, take $a=\log4$, $K_0=(\log8)/2$,
+$\tanh K_x=3/64$, $\lambda_0=g/2$ and $\eta=0$.
+Then $g=\log(3/2)$ and $s=1/2$. Under the stated estimates,
+$M_{\rm A}(H)/H$ stays bounded while $M_{\rm B}(H)/H$ grows as
+$H^{-1/2}[\log(1/H)]^{3/2}$ up to constant factors. Both
+magnetizations would vanish as $H\downarrow0$.
+
+\paragraph{Reproducibility.}
+From the root of \href{https://github.com/AKF-0/ising-2d-}{the repository},
+run \texttt{python -B scripts/check\_layered.py}.
+The script uses rational arithmetic and the equivalent completion count
+$\binom{b-j}{w-r}/\binom{b}{w}$. It verifies 6,541 pattern classes
+including empty patterns for $2\le k\le32$, and the all-plus contrast
+at order $k+1$ in all 31 word pairs. These checks concern the finite
+word laws only.
+
+\begin{thebibliography}{9}
+\bibitem{mw} B.~M. McCoy and T.~T. Wu,
+Theory of a Two-Dimensional Ising Model with Random Impurities.
+I. Thermodynamics,
+\href{https://doi.org/10.1103/PhysRev.176.631}{Phys. Rev. \textbf{176}, 631 (1968)}.
+\bibitem{pyy} R. Peled, A. Yadin and A. Yehudayoff,
+The maximal probability that $k$-wise independent bits are all 1,
+\href{https://arxiv.org/abs/0801.0059}{arXiv:0801.0059}.
+\bibitem{ly} T.~D. Lee and C.~N. Yang,
+Statistical Theory of Equations of State and Phase Transitions.
+II. Lattice Gas and Ising Model,
+\href{https://doi.org/10.1103/PhysRev.87.410}{Phys. Rev. \textbf{87}, 410 (1952)}.
+\end{thebibliography}
+\end{document}
