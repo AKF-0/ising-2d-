@@ -6,7 +6,7 @@ How does a magnetic field change energy fluctuations? How much information survi
 
 ## Research topics
 
-Topics 01–10 summarize work in progress. Each note identifies the assumptions behind its estimates and the scope of the calculations. Topics 11–14 link to longer arguments in the two manuscripts.
+Topics 01–10 and 15–16 summarize work in progress. Each note identifies the assumptions behind its estimates and the scope of the calculations. Topics 11–14 link to longer arguments in the two manuscripts.
 
 | No. | Topic | Research question |
 |---|---|---|
@@ -24,6 +24,10 @@ Topics 01–10 summarize work in progress. Each note identifies the assumptions 
 | 12 | [Boundary Pfaffians](boundary-growth.md#a-parity-constraints-on-a-rectangular-cut) | How many linear parity checks suffice for one Pfaffian per sector? |
 | 13 | [Boundary spectrum and Hankel rank](boundary-growth.md#c-the-strong-field-spectral-limit) | What does the strong-field spectral limit imply for finite recurrences? |
 | 14 | [Mixed derivatives](results.md#71-a-restriction-on-mixed-differential-relations) | Can the formal pressure and its mixed derivatives satisfy a polynomial relation? |
+| 15 | [Layered disorder](layered-disorder.md) | Can matching all bond statistics through a prescribed order still leave the mean susceptibility undetermined? |
+| 16 | [Paths to criticality](critical-paths.md) | How do the temperature and field scales enter the leading logarithm in the specific heat? |
+
+For Topic 15, run [the exact marginal checks](../scripts/check_layered.py) with `python -B scripts/check_layered.py`. For three-dimensional zero-field coefficients see the [cubic lattice project](https://github.com/AKF-0/ising-3d).
 
 Topic 01 includes a [comparison of two constraints](conditional-variance.md) and a [finite-size crossover](crossover.md) for the square lattice and the Curie–Weiss model. Run `python -B scripts/check_crossover.py --jobs 4` to reproduce the tables.
 
